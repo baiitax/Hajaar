@@ -1,1 +1,1 @@
-'use client';import type {Currency} from '@/types/domain';import {formatPrice} from '@/lib/currency';export function AnnouncementBar({currency}:{currency:Currency}){const threshold=currency==='NGN'?formatPrice(250000,'NGN'):`${formatPrice(250000,'NGN')} NGN threshold`;return <div className="announce">FREE WORLDWIDE SHIPPING ON ORDERS OVER {threshold} <span>•</span> HAND-LOOMED IN LAGOS, NIGERIA</div>}
+'use client';export function AnnouncementBar(){return <div className="announce">HAJAAR <span>•</span> THE SAHARAN ATELIER <span>•</span> DISCOVER THE COLLECTION</div>}

@@ -3419,3 +3419,85 @@ footer {
     }
     .orbit-card { will-change: auto; }
 }
+
+/* Fast, direct chapter selection for the editorial lookbook. */
+.look-chapter-nav {
+    position: absolute;
+    z-index: 4;
+    left: 8%;
+    bottom: 7.5%;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.look-chapter-nav button {
+    width: 31px;
+    height: 31px;
+    padding: 0;
+    border: 1px solid #fff7;
+    border-radius: 50%;
+    color: #fff;
+    background: #3a281c2b;
+    font: 9px var(--sans);
+    cursor: pointer;
+    transition: color .2s ease, background-color .2s ease, transform .2s ease;
+}
+
+.look-chapter-nav button:hover,
+.look-chapter-nav button:focus-visible {
+    transform: translateY(-2px);
+    background: #fff;
+    color: #43352a;
+}
+
+.look-chapter-nav button[aria-current="step"] {
+    background: #fff;
+    color: #43352a;
+    box-shadow: 0 0 0 3px #fff4;
+}
+
+.hero-inspect {
+    pointer-events: auto;
+    position: absolute;
+    z-index: 4;
+    top: 18%;
+    right: -12%;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 11px;
+    color: #514538;
+    background: #fffaf0d9;
+    border: 1px solid #fff9;
+    border-radius: 99px;
+    box-shadow: 0 5px 20px #36271b12;
+    letter-spacing: .11em;
+    font-size: 8px;
+    cursor: pointer;
+    transition: transform .2s ease, background-color .2s ease;
+}
+
+.hero-inspect:hover,
+.hero-inspect:focus-visible {
+    transform: translateY(-2px);
+    background: #fff;
+}
+
+@keyframes showroom-drift {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(var(--zoom, 1)); }
+    50% { transform: translate3d(0, -5px, 0) rotate(.35deg) scale(var(--zoom, 1)); }
+}
+
+@media (max-width: 700px) {
+    .look-chapter-nav { left: 7%; bottom: 5%; gap: 5px; }
+    .look-chapter-nav button { width: 27px; height: 27px; font-size: 8px; }
+    .look-controls { right: 7%; bottom: 4.5%; }
+    .hero-inspect { right: -4%; top: 15%; padding: 8px; }
+    .hero-inspect span { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .look-chapter-nav button,
+    .hero-inspect { transition: none; }
+}

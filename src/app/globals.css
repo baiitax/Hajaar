@@ -4013,3 +4013,24 @@ footer {
 @media(max-width:767px) { .rail-active-bar { margin:10px auto 0; }.rail-active-bar strong { font-size:20px; }.inspect-overlay { overscroll-behavior:contain; }.inspect-info { min-width:0; }.inspect-info .rail-detail-controls { margin:10px 0; }.inspect-info .rail-detail-controls button { min-height:42px; } }
 @media(prefers-reduced-motion:reduce) { .inspect-visual > .garment .product-photo { transition:none; } }
 @media(max-width:767px) { .rail-bar label:not(.rail-stock) { display:flex; flex-direction:column; align-items:stretch; gap:5px; }.rail-bar label:not(.rail-stock) select { min-height:34px; width:100%; font-size:10px; }.rail-gender button { min-height:40px; padding:8px 10px; } }
+/* Lookbook: feature any piece in the current edit and inspect its actual photos. */
+.look-hero-photo .garment { transform:none; overflow:hidden; }
+.look-hero-photo .product-photo { transform:scale3d(var(--zoom,1),var(--zoom,1),1); transform-origin:center 35%; transition:transform .25s ease; }
+.look-photo-tools { position:absolute; z-index:4; left:7%; top:54px; right:18%; display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.look-photo-tools > div { display:flex; flex-wrap:wrap; gap:4px; }
+.look-photo-tools button { min-height:34px; padding:7px 9px; border:1px solid #ffffffa8; background:#30241db8; color:#fff; font-size:9px; letter-spacing:.04em; }
+.look-photo-tools button[aria-pressed=true] { background:#f7f3eb; border-color:#f7f3eb; color:#30241d; }
+.look-thumb-select { padding:0; border:2px solid transparent; cursor:pointer; }
+.look-thumb-select[aria-pressed=true] { border-color:#b85333; }
+.look-thumb-select:focus-visible { outline:2px solid #1b365d; outline-offset:3px; }
+.look-line-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.look-save { width:40px; height:40px; display:grid; place-items:center; color:#1b365d; border:1px solid #d9cbbd; background:transparent; }
+.look-save[aria-pressed=true] { color:#b85333; border-color:#b85333; }
+.look-detail-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin:0 0 8px; color:#786c5c; font-size:9px; letter-spacing:.08em; }
+.look-detail-actions button { background:transparent; border:0; padding:10px 0; color:#1b365d; font-size:9px; letter-spacing:.08em; }
+.look-share-status { display:block; overflow-wrap:anywhere; color:#1b365d; font-size:11px; line-height:1.4; }
+@media(max-width:700px) { .look-photo-tools { top:52px; left:7%; right:7%; gap:5px; }.look-photo-tools button { min-height:38px; padding:7px 8px; }.look-image .look-view-link { top:115px; }.look-line-heading h3 { margin-right:0; } }
+@media(prefers-reduced-motion:reduce) { .look-hero-photo .product-photo { transition:none; } }
+.look-share-link { display:block; font:10px var(--font-interface),sans-serif; color:#6d6053; margin:6px 0 14px; }.look-share-link input { display:block; width:100%; margin-top:5px; padding:9px; background:#fffaf3; border:1px solid #d5c9ba; color:#1b365d; font:11px var(--font-interface),sans-serif; }
+.look-whatsapp-share { display:block; margin:12px 0; padding:10px 12px; border:1px solid #42684e; background:transparent; color:#315a3e; font:600 10px var(--font-interface),sans-serif; letter-spacing:.06em; cursor:pointer; }
+.look-whatsapp-share:hover,.look-whatsapp-share:focus-visible { background:#e8efe8; }

@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function CheckoutSuccess(){return <main className="checkout-preview"><section><span className="eyebrow">SIMULATION COMPLETE</span><h1>Thank you for exploring.</h1><p>This was a preview only. No order was created, no payment was taken, and no items were reserved.</p><Link className="primary" href="/showroom">RETURN TO THE SHOWROOM ↗</Link></section></main>}

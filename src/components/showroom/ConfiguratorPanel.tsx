@@ -12,7 +12,7 @@ export function ConfiguratorPanel({product,onInspect}:{product:Product;onInspect
  const createShare=async()=>{const url=briefLink(window.location.origin,product.slug,brief);setShare(url);try{await navigator.clipboard.writeText(url);setStatus('Link copied.')}catch{setStatus('Select the link below to copy it.')}};
  return <aside className="configurator" aria-label="Custom design discussion">
   <div className="config-heading"><div><span className="config-kicker">THE HAJAAR ATELIER</span><h2>Your custom brief</h2></div><button className="config-toggle" type="button" aria-expanded={expanded} aria-controls="custom-brief-controls" onClick={()=>setExpanded(v=>!v)}>{expanded?'CLOSE':'EXPLORE'} <span aria-hidden="true">{expanded?'−':'+'}</span></button></div>
-  <p className="config-subtitle">Gather ideas for a personal consultation.</p>
+  <div className="config-product"><span className="config-kicker">SELECTED PIECE</span><h3>{product.name}</h3><p>{product.story}</p></div><p className="config-subtitle">Explore a custom brief for a personal consultation.</p>
   <div id="custom-brief-controls" className={`config-body ${expanded?'config-open':''}`}>
    <div className="config-tabs" role="group" aria-label="Design brief section">{tabs.map(t=><button key={t.id} type="button" aria-pressed={tab===t.id} onClick={()=>setTab(t.id)}>{t.label}</button>)}</div>
    <p className="config-instruction">Choose one idea to discuss. Tap again to clear.</p>

@@ -1,0 +1,1 @@
+import {NextResponse} from 'next/server';export async function POST(){return NextResponse.json({ok:false,error:{code:'WEBHOOK_NOT_CONFIGURED',message:'Payment webhook verification is not configured.'}},{status:503})}

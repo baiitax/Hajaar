@@ -1,0 +1,1 @@
+import {NextResponse} from 'next/server';export async function POST(){return NextResponse.json({ok:false,error:{code:'PAYMENT_NOT_CONFIGURED',message:'Checkout is unavailable until a verified payment provider and server cart are configured. No payment was taken.'}},{status:503})}

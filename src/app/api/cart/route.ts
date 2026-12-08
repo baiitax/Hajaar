@@ -1,0 +1,1 @@
+import {NextResponse} from 'next/server';export async function GET(){return NextResponse.json({ok:true,data:{items:[],subtotal:0,mode:process.env.NEXT_PUBLIC_USE_MOCK_DATA==='false'?'production-pending':'mock'}})}

@@ -1,0 +1,1 @@
+import {NextResponse} from 'next/server';export async function PATCH(){return NextResponse.json({ok:false,error:{code:'CART_SESSION_REQUIRED',message:'Server cart session is not configured.'}},{status:503})}export async function DELETE(){return NextResponse.json({ok:false,error:{code:'CART_SESSION_REQUIRED',message:'Server cart session is not configured.'}},{status:503})}

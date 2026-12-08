@@ -73,19 +73,27 @@ Not performed:
 
 ## F. Known limitations / remaining acceptance items
 
-1. No HAJAAR model photography, authentic garment cutouts, lookbook campaign photography or macro textile photographs were supplied. Current garments/campaign visuals are clearly editorial CSS placeholders; this is not a virtual fitting system and must not be marketed as one. Replace assets through the existing media adapter before campaign sign-off.
-2. The tote flight uses a product media URL with a color/silhouette fallback where the source file is absent. A product image pack is needed for a faithful photo garment entering the woven tote.
+1. Official Hajaar product photos now populate showroom, lookbook and rail from the public catalog. No separate licensed editorial/model campaign pack or dedicated textile-macro assets were supplied; the close-up view therefore uses official product photography and is labelled as such. This is not a virtual fitting system.
+2. Product actions now hand off to official Hajaar product pages, where size, availability and checkout are authoritative; the previous local bag animation is not presented as a purchase.
 3. No approved FX source/table is configured; foreign-currency product offers are intentionally marked unavailable until trusted prices exist.
-4. The seeded HAJAAR Men product identities/prices and some fiber details remain explicitly unverified sample data.
+4. The public product feed had no off-the-rack men's products when checked. The men's view links to Hajaar's official bespoke service; it does not invent men's SKUs or prices.
 5. Browser-level interaction/performance/accessibility and responsive verification remain outstanding; there is no Playwright dependency or E2E suite yet.
 6. The current Rail uses native horizontal scroll plus pointer drag, not a measured physical simulation. Rail Flip is implemented as a controlled cloned shared-element transition and should receive visual QA on real product assets.
-7. `Join Waitlist` is an integration message only in this phase; persistence is deferred to Phase 03. Classic Grid is explicitly staged for Phase 03.
-8. Existing mock cart drawer/checkout placeholder from the earlier project remains outside this phase. It is not a payment integration and must not be represented as real checkout.
+7. Waitlist persistence remains a future integration. Sold-out products link to the official listing for current information; no non-functional local waitlist is claimed. Classic Grid is staged for Phase 03.
+8. Hajaar is the system of record for cart and checkout. The app links to Hajaar's official cart and does not synchronize or represent its former local mock cart as a live cart.
 
 ## G. Phase 03 readiness
 
-- **Cart:** one existing Zustand store; spatial `add(product, size, quantity)` with validation and bag count. `BagDropProvider` invokes one visual request while cart commit remains authoritative. Future server cart synchronization replaces the client-only source without changing spatial components.
+- **Cart:** product actions open official Hajaar product pages; the Shop link opens Hajaar's cart. No cart API/session synchronization is configured, so all authoritative order and payment work remains on Hajaar.
 - **Search:** header trigger is wired to the existing basic catalog overlay; a production search provider/index remains future work.
 - **Waitlist:** archive interactions have a clear staged message; connect to the existing `/api/waitlist` contract in Phase 03, after provider persistence is decided.
 - **Payment:** no new checkout/payment changes. Existing `/api/checkout/init` refuses payment until verified provider setup.
 - **Foreign pricing:** plug trusted rate/pricing-table service into `formatPrice` before enabling USD, GBP or EUR offers.
+
+## Live catalog and branding follow-up (2026-12-08)
+
+Product information now comes from Hajaar's public WooCommerce Store API (`https://hajaar.com/wp-json/wc/store/v1/products`). The server endpoint revalidates every five minutes and falls back to a captured official catalog if the source is temporarily unavailable. During verification it returned 48 products, including official image URLs, NGN prices, product links, descriptions, size terms and stock state. Product photography points to Hajaar's own media library.
+
+Primary product actions and Shop open Hajaar's official product/cart pages. Variant state, inventory, order totals and payment remain authoritative there; this application does not claim that its old mock cart is connected. The public feed exposed no off-the-rack men's items, so the men's environment routes to Hajaar's bespoke service. “HAJAAR LAGOS” branding was changed to “HAJAAR”.
+
+Follow-up verification: `npm run typecheck`, `npm run lint`, `npm run test` (7 passing), `npm run build`, catalog API smoke check (48 products, source `hajaar.com`) and showroom HTTP check (200). Browser visual/interaction acceptance is still unverified. The app requires network access to load the official remote product photos.

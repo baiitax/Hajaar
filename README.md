@@ -1,6 +1,6 @@
 # HAJAAR Spatial Commerce
 
-Current implementation: Phase 01 foundation and Phase 02 spatial showroom/lookbook/rail experiences in mock/editorial mode. See `phase-02-report.md` for implementation scope, verification results and remaining acceptance items. This is not production commerce; it refuses to simulate a paid order while payment verification and server-authoritative cart services are absent.
+Current implementation: Phase 01 foundation and Phase 02 spatial showroom/lookbook/rail experiences. Product names, NGN prices, stock flags and official photography are sourced from Hajaar’s public WooCommerce Store API (five-minute refresh with a local catalog fallback). Shopping links hand customers to the official Hajaar product/cart pages for authoritative size, stock and checkout. This project does not operate an independent production cart or payment flow. See `phase-02-report.md` for scope and verification.
 
 ## Run locally
 

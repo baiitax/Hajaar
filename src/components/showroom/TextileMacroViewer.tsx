@@ -1,1 +1,15 @@
-'use client';import {useRef} from 'react';import {X} from 'lucide-react';import type {Product} from '@/types/domain';import {productMedia} from '@/lib/mediaAdapter';export function TextileMacroViewer({product,onClose}:{product:Product;onClose:()=>void}){const reticle=useRef<HTMLSpanElement>(null);return <div className="macro-viewer" role="dialog" aria-modal="true" aria-label={`Textile details for ${product.name}`} onKeyDown={e=>{if(e.key==='Escape')onClose()}}><div className="macro-image" onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect();if(reticle.current){reticle.current.style.left=`${(e.clientX-r.left)/r.width*100}%`;reticle.current.style.top=`${(e.clientY-r.top)/r.height*100}%`}}}><button className="macro-close" onClick={onClose} aria-label="Return to full silhouette"><X/></button><div className="macro-pattern" style={{backgroundImage:`url("${productMedia(product,'macro')}"),repeating-linear-gradient(0deg,#203d5b44 0 2px,transparent 2px 7px),repeating-linear-gradient(90deg,#fff8 0 1px,transparent 1px 9px)`}}/><span ref={reticle} className="macro-reticle"/><span className="macro-tag">TEXTILE MACRO · REPLACEABLE IMAGE ASSET REQUIRED</span></div><aside className="macro-info"><span className="eyebrow">CRAFT, IN CLOSE DETAIL · 2×</span><h2>{product.name}</h2><p>{product.story}</p><dl><dt>ORIGIN</dt><dd>{product.provenance}</dd><dt>WEAVING</dt><dd>{product.technique}</dd><dt>DYE PROCESS</dt><dd>{product.dye}</dd><dt>COMPOSITION</dt><dd>{product.composition}</dd><dt>EDITION</dt><dd>{product.edition}</dd></dl><button className="primary" onClick={onClose}>RETURN TO SILHOUETTE</button></aside></div>}
+'use client';
+import {useRef} from 'react';
+import {X} from 'lucide-react';
+import type {Product} from '@/types/domain';
+export function TextileMacroViewer({product,onClose}:{product:Product;onClose:()=>void}){
+ const reticle=useRef<HTMLSpanElement>(null);
+ return <div className="macro-viewer" role="dialog" aria-modal="true" aria-label={`Official product photography for ${product.name}`} onKeyDown={e=>{if(e.key==='Escape')onClose()}}>
+  <div className="macro-image" onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect();if(reticle.current){reticle.current.style.left=`${(e.clientX-r.left)/r.width*100}%`;reticle.current.style.top=`${(e.clientY-r.top)/r.height*100}%`}}}>
+   <button className="macro-close" onClick={onClose} aria-label="Return to full silhouette"><X/></button>
+   <div className="macro-pattern" style={{backgroundImage:`url("${product.image}")`,backgroundSize:'contain',backgroundRepeat:'no-repeat',backgroundPosition:'center'}}/>
+   <span ref={reticle} className="macro-reticle"/><span className="macro-tag">OFFICIAL PRODUCT PHOTOGRAPHY · HAJAAR.COM</span>
+  </div>
+  <aside className="macro-info"><span className="eyebrow">PRODUCT DETAILS · HAJAAR</span><h2>{product.name}</h2><p>{product.story}</p><dl><dt>COLLECTION</dt><dd>{product.collection}</dd><dt>PRODUCT INFORMATION</dt><dd>See the official product page for verified textile and care details.</dd><dt>AVAILABILITY</dt><dd>{product.inventory==='in_stock'?'Listed in stock on the latest catalog sync; reconfirm on Hajaar.':'Currently shown as sold out; reconfirm on Hajaar.'}</dd></dl><a className="primary" href={product.permalink} target="_blank" rel="noreferrer">VIEW PRODUCT ON HAJAAR ↗</a></aside>
+ </div>
+}

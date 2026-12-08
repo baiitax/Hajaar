@@ -1,2 +1,8 @@
 export interface EditorialLook{slug:string;title:string;collection:string;description:string;pieces:string[]}
-export const editorialLooks:EditorialLook[]=[{slug:'rots-saharan-light',title:'ROTS II — Saharan Light',collection:'ROTS II — Saharan Light',description:'A study in light, volume and the quiet poetry of indigo.',pieces:['hala-kaftan','akwete-clutch']},{slug:'rhythm-of-the-sun',title:'Rhythm of the Sun',collection:'Rhythm of the Sun',description:'Hand-worked cloth, shaped by movement and afternoon light.',pieces:['asa-obi-set','rhythm-bubu']},{slug:'pulchritude',title:'PULCHRITUDE',collection:'PULCHRITUDE',description:'An ode to confident silhouettes and considered detail.',pieces:['oyisi-dress','uto-archive']},{slug:'into-the-tropic',title:'Into The Tropic',collection:'Into The Tropic',description:'A vivid conversation between colour and craft.',pieces:['tulip-dress','ovi-jumpsuit']}];
+// Editorial groupings are keyed to real collections and product slugs in HAJAAR's public catalog.
+export const editorialLooks:EditorialLook[]=[
+ {slug:'rots-ii-saharan-light',title:'Rhythm of the Sun II · Saharan Light',collection:'ROTS II - Saharan Light',description:'An indigo-led collection celebrating indigenous craft and the meeting of Akwete weaving with tie-dye.',pieces:['asa-obi-set','avo-ii','rana-kaftan']},
+ {slug:'rhythm-of-the-sun',title:'Rhythm of the Sun',collection:'Rhythm of the Sun',description:'A collection of expressive forms made to move.',pieces:['uto','ohu-kaftan','ira']},
+ {slug:'pulchritude',title:'PULCHRITUDE',collection:'PULCHRITUDE',description:'Explore the current pieces in the PULCHRITUDE collection.',pieces:['farah-dress','dola-dress','inaya-dress']},
+ {slug:'ehi',title:'EHI',collection:'EHI',description:'Explore current EHI pieces from the official Hajaar catalog.',pieces:['doreen-silk-set','the-nanya-set','the-ooyi-dress']}
+];

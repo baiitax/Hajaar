@@ -1,1 +1,8 @@
-'use client';import type {CSSProperties} from 'react';import type {Product} from '@/types/domain';export function GarmentVisual({product,zoom=1,detail=false}:{product:Product;zoom?:number;detail?:boolean}){const tones:Record<string,string>={Kaftan:'#243b54',Bubu:'#a96647',Dress:'#d1a579',Sets:'#56614f',Jumpsuit:'#526778',Accessory:'#8a5d40'};return <div data-product={product.slug} data-flip-id={detail?`rail-${product.slug}`:undefined} className={`garment category-${product.category.toLowerCase()}`} style={{'--cloth':tones[product.category]||'#526778','--zoom':zoom} as CSSProperties} aria-label={product.alt} role="img"><div className="g-neck"/><div className="g-body"><span className="g-motif"/></div><div className="g-left"/><div className="g-right"/></div>}
+'use client';
+import type {CSSProperties} from 'react';
+import type {Product} from '@/types/domain';
+export function GarmentVisual({product,zoom=1,detail=false}:{product:Product;zoom?:number;detail?:boolean}){
+ return <div data-product={product.slug} data-flip-id={detail?`rail-${product.slug}`:undefined} className={`garment product-photo-frame category-${product.category.toLowerCase()}`} style={{'--zoom':zoom} as CSSProperties} aria-label={product.alt} role="img">
+  <img className="product-photo" src={product.image} alt={product.alt} loading={detail?'eager':'lazy'} referrerPolicy="strict-origin-when-cross-origin"/>
+ </div>
+}

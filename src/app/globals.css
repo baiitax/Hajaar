@@ -3281,3 +3281,8 @@ footer {
 .showroom-content[data-collection="ovi"] .atelier-sun {
     background: radial-gradient(ellipse at 32% 18%, #e6c28b88, transparent 30%), linear-gradient(120deg, transparent 34%, #1b365d26 51%, transparent 63%)
 }
+
+/* Real Hajaar product photography from hajaar.com Store API */
+.product-photo-frame{overflow:hidden;background:var(--ivory,#f7f3eb);border-radius:3px;isolation:isolate}
+.product-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%;transform:scale(var(--zoom,1));transition:transform .4s ease}
+.g-neck,.g-body,.g-left,.g-right{display:none!important}

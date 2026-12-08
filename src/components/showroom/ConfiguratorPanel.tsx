@@ -7,7 +7,7 @@ const tabs:{id:BriefKey;label:string}[]=[{id:'fabric',label:'Fabric'},{id:'cut',
 export function ConfiguratorPanel({product,onInspect}:{product:Product;onInspect:()=>void}){
  const [brief,setBrief]=useState(emptyBrief);const [tab,setTab]=useState<BriefKey>('fabric');const [expanded,setExpanded]=useState(false);const [share,setShare]=useState('');const [status,setStatus]=useState('');
  useEffect(()=>{setBrief(readBrief(new URLSearchParams(window.location.search)))},[]);
- const message=`Hello HAJAAR Stylist, I would like to discuss a custom design inspired by ${product.name} (SKU ${product.sku}). ${tabs.filter(t=>brief[t.id]).map(t=>`${t.label}: ${brief[t.id]}`).join('; ')||'I would like to discuss fabric and fit options.'} Please confirm availability and pricing.`;
+ const message=`Hello HAJAAR Stylist, I would like to discuss a custom design inspired by ${product.name} (SKU ${product.sku}). ${tabs.filter(t=>brief[t.id]).map(t=>`${t.label}: ${brief[t.id]}`).join('; ')||'I would like to discuss fabric and fit options.'} Please confirm availability and pricing.\n\nProduct: ${product.permalink}\nPhoto: ${product.image}`;
  const toggle=(value:string)=>{setBrief(current=>({...current,[tab]:current[tab]===value?'':value}));setShare('');setStatus('')};
  const createShare=async()=>{const url=briefLink(window.location.origin,product.slug,brief);setShare(url);try{await navigator.clipboard.writeText(url);setStatus('Link copied.')}catch{setStatus('Select the link below to copy it.')}};
  return <aside className="configurator" aria-label="Custom design discussion">
